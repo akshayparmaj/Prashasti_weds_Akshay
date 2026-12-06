@@ -1863,7 +1863,7 @@ section { scroll-margin-top: 82px; }
         <article class="event">
           <div class="time">26 January 2027 · Time 06 PM Onwards followed by dinner</div>
           <h3>Simant Poojan & Sangeet</h3>
-          <p>A beautiful welcome rooted in traditions, followed by a night filled with music, glamour and celebration! Let's celebrate new beginnings with heartfelt blessings, lively beats and memories to treasure forever!</p>
+          <p>A beautiful welcome rooted in traditions, followed by a night filled with music, glamour and celebration! Let's celebrate new beginnings with heartfelt blessings, lively beats and memories to treasure forever! ❤</p>
         </article>
 
         <article class="event">
@@ -1911,6 +1911,7 @@ section { scroll-margin-top: 82px; }
 <!-- FOOTER -->
 
 <footer>
+
     <strong><h1>Sarode & Paramaj Family</h1></strong>
 
     <div style="font-family:Poppins,sans-serif;font-size:.68rem;margin-top:12px;color:#d8c3a4">
@@ -2012,26 +2013,74 @@ const WEDDING = {
     date: "2027-01-27",
     dateLabel: "27 January 2027",
     venue: "Chokar Dhani, Nagpur",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Chokar+Dhani+Nagpur",
     startTime: "09:56:00",
-    timeZoneOffset: "+05:30"
+    timeZone: "Asia/Kolkata"
 };
 
-/* =====================================
-   COUNTDOWN TIMER
-===================================== */
+// Wedding date and time in IST (UTC+05:30).
+// The day counter uses an inclusive calendar-day count:
+// today is counted as day 1, so 6 Dec 2026 displays 53 days
+// through the wedding date, 27 Jan 2027.
+const weddingMoment = Date.parse(
+    `${WEDDING.date}T${WEDDING.startTime}+05:30`
+);
 
-const weddingMoment = new Date(
-    `${WEDDING.date}T${WEDDING.startTime}${WEDDING.timeZoneOffset}`
-).getTime();
+function getISTDateParts(timestamp) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date(timestamp));
+
+    const values = {};
+    parts.forEach(part => {
+        if (part.type !== "literal") values[part.type] = part.value;
+    });
+
+    return {
+        year: Number(values.year),
+        month: Number(values.month),
+        day: Number(values.day)
+    };
+}
 
 function updateCountdown() {
-    const diff = Math.max(0, weddingMoment - Date.now());
+    const now = Date.now();
+    const diff = Math.max(0, weddingMoment - now);
 
-    document.getElementById("days").textContent = Math.floor(diff / 86400000);
-    document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000);
-    document.getElementById("minutes").textContent = Math.floor((diff % 3600000) / 60000);
-    document.getElementById("seconds").textContent = Math.floor((diff % 60000) / 1000);
+    const todayIST = getISTDateParts(now);
+    const weddingDateIST = getISTDateParts(weddingMoment);
+
+    // Compare calendar dates in IST, not elapsed 24-hour periods.
+    const todayUTC = Date.UTC(todayIST.year, todayIST.month - 1, todayIST.day);
+    const weddingUTC = Date.UTC(
+        weddingDateIST.year,
+        weddingDateIST.month - 1,
+        weddingDateIST.day
+    );
+
+    // Inclusive count: includes both today and the wedding date.
+    const days = diff > 0
+        ? Math.floor((weddingUTC - todayUTC) / 86400000) + 1
+        : 0;
+
+    // Hours/minutes/seconds show the remaining time within the current day.
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
@@ -2072,9 +2121,9 @@ document.getElementById("calendarBtn").addEventListener("click", () => {
         "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT",
         "UID:akshay-prashasti-wedding-20270127@invitation",
-        "DTSTAMP:20261108T000000Z",
+        "DTSTAMP:20261206T000000Z",
         "DTSTART;VALUE=DATE:20270127",
-        "DTEND;VALUE=DATE:20270128",
+		"DTEND;VALUE=DATE:20270128",
         "SUMMARY:Akshay & Prashasti Wedding",
         "LOCATION:Chokar Dhani, Nagpur",
         "DESCRIPTION:Wedding invitation.",
