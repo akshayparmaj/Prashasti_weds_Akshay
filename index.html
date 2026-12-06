@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=MonteCarlo&family=Poppins:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700;900&family=MonteCarlo&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -42,7 +42,7 @@ body {
     margin: 0;
     background: var(--cream);
     color: var(--ink);
-    font-family: Poppins, Arial, sans-serif;
+    font-family: "Lato", Arial, sans-serif;
     overflow-x: hidden;
 }
 
@@ -222,7 +222,7 @@ button {
 /* Temple lighting */
 
 .aura {
-    opacity: .35;
+    opacity: .90;
     transform-box: fill-box;
     transform-origin: center;
     animation: aura 7s ease-in-out infinite alternate;
@@ -536,8 +536,8 @@ h2 {
     max-width: 700px;
     margin: 0 auto;
     color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.9;
+    font-size: .10rem;
+    line-height: 1;
 }
 
 .divider {
@@ -1143,6 +1143,205 @@ footer strong {
     }
 }
 
+
+
+/* =========================================
+   CINEMATIC MOTION & PREMIUM FINISH
+========================================= */
+:root {
+    --ease-luxe: cubic-bezier(.22, 1, .36, 1);
+}
+body {
+    font-family: "Lato", Arial, sans-serif;
+    letter-spacing: .01em;
+}
+::selection { background: #c49a48; color: #43131f; }
+.topbar { transition: box-shadow .35s ease, background .35s ease; }
+.topbar.scrolled { box-shadow: 0 8px 28px #35111b16; }
+.navlinks a { position: relative; transition: color .25s ease; }
+.navlinks a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%; bottom: -6px;
+    height: 1px; background: var(--gold);
+    transition: right .35s var(--ease-luxe);
+}
+.navlinks a:hover::after { right: 0; }
+.temple-gate {
+    z-index: 50;
+    transition: opacity 1s ease, transform 1.25s var(--ease-luxe), filter 1s ease;
+}
+.temple-gate.is-opening {
+    opacity: 0;
+    transform: scale(1.055) translateY(-2.5%);
+    filter: blur(8px);
+    pointer-events: none;
+}
+.temple-gate.is-gone { display: none; }
+.gate-frame { animation: gate-arrive 1.25s var(--ease-luxe) both; }
+@keyframes gate-arrive {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.temple-art {
+    animation: temple-float 6s ease-in-out infinite;
+    transform-origin: 50% 55%;
+}
+@keyframes temple-float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+.temple-trigger::before {
+    content: "";
+    position: absolute;
+    width: min(490px, 82vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f5c66b20, transparent 68%);
+    z-index: -1;
+    animation: halo-breathe 5s ease-in-out infinite;
+}
+@keyframes halo-breathe {
+    0%,100% { transform: scale(.88); opacity: .5; }
+    50% { transform: scale(1.12); opacity: 1; }
+}
+.temple-trigger { position: relative; isolation: isolate; }
+.gate-date { animation: soft-appear 1.4s .55s both; }
+.gate-eyebrow, .gate-subtitle { animation: soft-appear 1s .2s both; }
+@keyframes soft-appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.hero {
+    background-attachment: scroll;
+    isolation: isolate;
+}
+.hero::before { animation: border-in 1.5s .3s both; }
+.hero::after { animation: border-in 1.8s .55s both; }
+@keyframes border-in {
+    from { opacity: 0; inset: 38px; }
+    to { opacity: 1; }
+}
+.hero-inner > * { animation: hero-rise .9s var(--ease-luxe) both; }
+.hero-inner > :nth-child(1) { animation-delay: .12s; }
+.hero-inner > :nth-child(2) { animation-delay: .22s; }
+.hero-inner > :nth-child(3) { animation-delay: .34s; }
+.hero-inner > :nth-child(4) { animation-delay: .46s; }
+.hero-inner > :nth-child(5) { animation-delay: .58s; }
+.hero-inner > :nth-child(6) { animation-delay: .7s; }
+@keyframes hero-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+h2 { text-wrap: balance; }
+.intro { font-size: 1rem; line-height: 1.85; }
+.story-copy p, .event p, .parent-card .pname { line-height: 1.85; }
+.countbox, .parent-card, .event, .gallery figure {
+    transition: transform .55s var(--ease-luxe), box-shadow .55s ease, border-color .35s ease;
+}
+.countbox:hover, .parent-card:hover, .event:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 38px #5c2a1718;
+    border-color: var(--gold);
+}
+.gallery figure { position: relative; }
+.gallery figure::after {
+    content: "＋";
+    position: absolute;
+    inset: 8px 8px 48px;
+    display: grid;
+    place-items: center;
+    color: #fff8e9;
+    font-size: 2rem;
+    background: #35111b00;
+    opacity: 0;
+    transition: opacity .35s ease, background .35s ease;
+    pointer-events: none;
+}
+.gallery figure:hover::after { opacity: 1; background: #35111b35; }
+.gallery img { cursor: zoom-in; }
+.event::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width .45s var(--ease-luxe), left .45s var(--ease-luxe);
+}
+.event:hover::after { width: 100%; left: 0; }
+.btn { transition: transform .35s var(--ease-luxe), box-shadow .35s ease, background .25s ease; }
+.btn:hover { box-shadow: 0 10px 22px #6c3b1e24; transform: translateY(-3px); }
+.music-btn { transition: background .25s ease, color .25s ease, transform .25s ease; }
+.music-btn:hover { background: var(--maroon); color: var(--cream); transform: translateY(-2px); }
+section { scroll-margin-top: 82px; }
+.reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .9s var(--ease-luxe), transform .9s var(--ease-luxe);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-left { transform: translateX(-36px); }
+.reveal-right { transform: translateX(36px); }
+.reveal-left.is-visible, .reveal-right.is-visible { transform: translateX(0); }
+.reveal-scale { transform: translateY(20px) scale(.97); }
+.reveal-scale.is-visible { transform: translateY(0) scale(1); }
+.gallery figure:nth-child(2), .event:nth-child(2), .parent-card:nth-child(2) { transition-delay: .1s; }
+.gallery figure:nth-child(3), .event:nth-child(3) { transition-delay: .18s; }
+.gallery figure:nth-child(4), .event:nth-child(4) { transition-delay: .26s; }
+.scroll-progress {
+    position: fixed; top: 0; left: 0; z-index: 100;
+    width: 0; height: 3px;
+    background: linear-gradient(90deg, #b77a2c, #f4d98f, #b77a2c);
+    box-shadow: 0 0 10px #e7cf91aa;
+}
+.lightbox {
+    position: fixed; inset: 0; z-index: 120;
+    display: grid; place-items: center;
+    padding: 24px;
+    background: #1c0912ed;
+    opacity: 0; visibility: hidden;
+    transition: opacity .35s ease, visibility .35s ease;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img {
+    max-width: min(92vw, 1100px); max-height: 82vh;
+    object-fit: contain; border: 8px solid #fff8e9;
+    box-shadow: 0 25px 80px #0008;
+    transform: scale(.94);
+    transition: transform .45s var(--ease-luxe);
+}
+.lightbox.open img { transform: scale(1); }
+.lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    border: 1px solid #e7cf91; color: #fff8e9;
+    background: transparent; border-radius: 50%;
+    width: 44px; height: 44px; font-size: 1.5rem;
+}
+.lightbox-caption { color: #f4dfa5; text-align: center; margin-top: 14px; letter-spacing: .12em; font-size: .72rem; }
+.back-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 30;
+    width: 44px; height: 44px; border: 1px solid var(--gold);
+    border-radius: 50%; background: var(--maroon); color: var(--cream);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: .3s ease; box-shadow: 0 8px 20px #35111b25;
+}
+.back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+@media (max-width: 760px) {
+    .reveal-left, .reveal-right { transform: translateY(28px); }
+    .reveal-left.is-visible, .reveal-right.is-visible { transform: translateY(0); }
+    .lightbox { padding: 12px; }
+    .lightbox img { max-width: 96vw; border-width: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
 </style>
 </head>
 
@@ -1498,7 +1697,7 @@ footer strong {
 
             </svg>
 
-            <span class="temple-click-label"><h3>Click here & Increase volume</h3></span>
+            <span class="temple-click-label">Turn up the volume & enter our celebration</span>
            <!-- <span class="temple-click-icon" aria-hidden="true">↓</span> -->
 
         </button>
@@ -1518,7 +1717,7 @@ footer strong {
     <div class="nav">
 
         <div class="brand">
-            <h3>Akshay <span style="color:var(--gold)">&</span> Prashasti</h3>
+          <h3>Prashasti <span style="color:var(--gold)">&</span> Akshay</h3>
         </div>
 
         <nav class="navlinks" aria-label="Main navigation">
@@ -1546,11 +1745,11 @@ footer strong {
 <main>
   <section class="hero" id="home">
     <div class="hero-inner fade">
-      <div class="ornament" aria-hidden="true">❁ ❧ ❁</div>
+     <div class="ornament" aria-hidden="true">❁ ❧ ❁</div>
       <div class="eyebrow">|| Shubh Vivah ||</div>
       <p class="invite-text">With the divine blessings of Bhagwan Mahavir and the love and blessings of our elders and families,</p>
       <p class="invite-text">we take immense pleasure in cordially inviting you and your family to join us in celebrating the auspicious Wedding ceremony of</p>
-      <h1>Chi. Akshay <span>&</span> Chi. Sau. Ka. Prashasti</h1>
+      <h1>Chi. Sau. Ka. Prashasti<span>&</span>Chi. Akshay</h1>
       <p class="invite-text">as they embark upon a new journey of life, bound by love, understanding, mutual respect, and lifelong companionship on</p>
       <div class="date-line"><span class="dl-date">27<sup>th</sup> January 2027</span><span class="dl-place">Nagpur</span></div>
     </div>
@@ -1563,16 +1762,16 @@ footer strong {
       <p class="intro">With immense joy and the blessings of our elders, we invite you to join us in celebrating the auspicious wedding of our dear grandchildren.</p>
       <div class="parents">
         <article class="parent-card">
-          <div class="kicker">Groom's family</div>
-          <h3>Chi. Akshay</h3>
-          <p class="relation">Grand Son of</p>
-          <p class="pname">Mr. Vasantrao Paramaj<br>&amp;<br>Mrs. Shashikala Paramaj</p>
-        </article>
-        <article class="parent-card">
           <div class="kicker">Bride's family</div>
           <h3>Chi. Sau. Ka. Prashasti</h3>
           <p class="relation">Grand Daughter of</p>
-          <p class="pname">Mr. Nemikumar Sarode (Jain)<br>&amp;<br>Mrs. Nalini Sarode (Jain)</p>
+          <p class="pname">Mrs. Nalini <br>&amp;<br>Mr. Nemikumar Sarode (Jain)</p>
+        </article>
+		<article class="parent-card">
+          <div class="kicker">Groom's family</div>
+          <h3>Chi. Akshay</h3>
+          <p class="relation">Grand Son of</p>
+          <p class="pname">Mrs. Shashikala<br>&amp;<br>Mr. Vasantrao Paramaj (Jain)</p>
         </article>
       </div>
     </div>
@@ -1605,9 +1804,8 @@ footer strong {
         <img class="story-photo" src="Journey.JPG" alt="Romantic wedding celebration" loading="lazy">
         <div class="story-copy">
           <div class="kicker">A Fairy Tale - From first call to forever</div>
-          <h3>Akshay & Prashasti</h3>
-          <p>
-Some love stories take years to unfold, while some just need one phone call. And ours? Well, ours began with a little help from our families and a whole lot of unexpected magic! We met through our relatives, never imagining that one simple phone call would change our lives forever. From the very first conversation, something just clicked. The vibes matched, the connection felt effortless, and it was as if we had known each other for much longer. And in a moment that neither of us could have planned, we found ourselves saying “I Love You” on that very first call! ❤️ A day later, we finally met in person, and somehow, everything felt even more certain. There were no second thoughts, no doubts, just two hearts knowing that they had found something truly special. We knew we didn’t want to wait to become each other’s forever. And here we are today, turning that unexpected beginning into our most beautiful chapter yet. From strangers connected by a phone call to soulmates ready to walk through life hand in hand. One call, one meeting, two hearts, and a lifetime to go. We can’t wait to begin our forever! ♾️❤️</p>
+          <h3>Prashasti & Akshay</h3>
+          <p>Some love stories take years to unfold, while some just need one phone call. And ours? Well, ours began with a little help from our families and a whole lot of unexpected magic! We met through our relatives, never imagining that one simple phone call would change our lives forever. From the very first conversation, something just clicked. The vibes matched, the connection felt effortless, and it was as if we had known each other for much longer. And in a moment that neither of us could have planned, we found ourselves saying “I Love You” on that very first call! ❤️ A day later, we finally met in person, and somehow, everything felt even more certain. There were no second thoughts, no doubts, just two hearts knowing that they had found something truly special. We knew we didn’t want to wait to become each other’s forever. And here we are today, turning that unexpected beginning into our most beautiful chapter yet. From strangers connected by a phone call to soulmates ready to walk through life hand in hand. One call, one meeting, two hearts, and a lifetime to go. We can’t wait to begin our forever! ♾️❤️</p>
         </div>
       </div>
     </div>
@@ -1647,8 +1845,7 @@ Some love stories take years to unfold, while some just need one phone call. And
   </section>
 
   <!-- WEDDING EVENTS -->
-
-  <section class="events-section" id="details">
+<section class="events-section" id="details">
     <div class="inner">
       <div class="kicker">The festivities</div>
       <h2>Wedding Celebrations</h2>
@@ -1658,26 +1855,26 @@ Some love stories take years to unfold, while some just need one phone call. And
       <div class="events">
 
         <article class="event">
-          <div class="time">26 January 2027 · Time 10 AM Onwards</div>
+          <div class="time">26 January 2027 · Time 09:30 AM Onwards followed by lunch</div>
           <h3>Haldi</h3>
           <p>A little haldi, a lot of masti, and endless memories to make! Join us for a sunshine-filled celebration of love, laughter and happiness!</p>
         </article>
 
         <article class="event">
-          <div class="time">26 January 2027 · Time 06 PM Onwards</div>
+          <div class="time">26 January 2027 · Time 06 PM Onwards followed by dinner</div>
           <h3>Simant Poojan & Sangeet</h3>
           <p>A beautiful welcome rooted in traditions, followed by a night filled with music, glamour and celebration! Let's celebrate new beginnings with heartfelt blessings, lively beats and memories to treasure forever! ❤</p>
         </article>
 
         <article class="event">
-          <div class="time">27 January 2027 · Time 12.39 PM</div>
+          <div class="time">27 January 2027 · Time 09.56 AM Onwards followed by lunch</div>
           <h3>Wedding Ceremony</h3>
           <p>An auspicious day, a timeless bond and a lifetime of promises! Be a part of this beautiful celebration as Akshay & Prashasti begin their journey together.</p>
         </article>
 
         <article class="event">
-          <div class="time">27 January 2027 · Time 07 PM Onwards</div>
-          <h3>Reception & Dinner</h3>
+          <div class="time">27 January 2027 · Time 07 PM Onwards followed by Dinner</div>
+          <h3>Reception</h3>
           <p>An evening of celebration awaits as we come together to mark a beautiful new beginning. Grace us with your presence and bless the couple with your love and good wishes.</p>
         </article>
 
@@ -1692,11 +1889,12 @@ Some love stories take years to unfold, while some just need one phone call. And
       <h2>Join us at</h2>
       <div class="divider">❀</div>
 
-      <p class="intro">
-        <strong>Chokar Dhani, Nagpur</strong>
-        <br>27 January 2027
-      </p>
-
+      <div class="venue-details">
+        <h2>Chokar Dhani, Nagpur</h2>
+        <p class="invite-text">on 27th January 2027</p>
+        <div class="divider">❀</div>
+      </div>
+	 
       <a
         class="btn"
         href="https://www.google.com/maps/search/?api=1&query=Chokar+Dhani+Nagpur"
@@ -1715,14 +1913,23 @@ Some love stories take years to unfold, while some just need one phone call. And
 <footer>
 
     Made with love <span class="heart">♥</span>
-
-    <strong>Akshay & Prashasti · 27 January 2027</strong>
+    <strong><h1>Sarode & Paramaj Family</h1></strong>
 
     <div style="font-family:Poppins,sans-serif;font-size:.68rem;margin-top:12px;color:#d8c3a4">
         || With love and blessings || Shubh Vivah ||
     </div>
 
 </footer>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
+    <div>
+        <img id="lightboxImage" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+</div>	
 
 <!-- MUSIC -->
 
@@ -1781,20 +1988,21 @@ musicToggle.addEventListener("click", async () => {
 ===================================== */
 
 const templeButton = document.getElementById("openInvitation");
+const templeGate = document.getElementById("templeGate");
 
-templeButton.addEventListener("click", () => {
-
-    // Start the music on the temple tap
+templeButton.addEventListener("click", async () => {
+    // The tap is a valid user gesture, so attempt music playback here.
     if (music.paused) {
-        music.play().catch(err => console.log("Autoplay blocked:", err));
+        try { await music.play(); }
+        catch (err) { console.warn("Music could not start automatically:", err); }
     }
 
-    // Scroll to the invitation
-    document.getElementById("home").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
+    templeGate.classList.add("is-opening");
+    window.setTimeout(() => {
+        templeGate.classList.add("is-gone");
+        document.getElementById("home").scrollIntoView({ behavior: "smooth", block: "start" });
+        document.body.classList.add("invitation-opened");
+    }, 850);
 });
 
 /* =====================================
@@ -1807,7 +2015,7 @@ const WEDDING = {
     dateLabel: "27 January 2027",
     venue: "Chokar Dhani, Nagpur",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Chokar+Dhani+Nagpur",
-    startTime: "00:00:00",
+    startTime: "09:56:00",
     timeZoneOffset: "+05:30"
 };
 
@@ -1889,6 +2097,79 @@ document.getElementById("calendarBtn").addEventListener("click", () => {
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+
+
+/* =====================================
+   SCROLL REVEALS & PREMIUM INTERACTIONS
+===================================== */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealTargets = document.querySelectorAll(
+    "section:not(.temple-gate) .inner, .parent-card, .countbox, .story-photo, .story-copy, .gallery figure, .event, .venue-details"
+);
+revealTargets.forEach((el, index) => {
+    el.classList.add("reveal");
+    if (el.classList.contains("parent-card") || el.classList.contains("gallery") || el.classList.contains("event")) {
+        el.classList.add("reveal-scale");
+    }
+});
+if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+    revealTargets.forEach(el => revealObserver.observe(el));
+} else {
+    revealTargets.forEach(el => el.classList.add("is-visible"));
+}
+
+const progressBar = document.getElementById("scrollProgress");
+const backTop = document.getElementById("backTop");
+const topbar = document.querySelector(".topbar");
+function updateScrollUI() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    progressBar.style.width = `${progress}%`;
+    backTop.classList.toggle("visible", window.scrollY > 500);
+    topbar.classList.toggle("scrolled", window.scrollY > 12);
+}
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
+backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+/* Elegant gallery lightbox */
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+
+document.querySelectorAll(".gallery img").forEach(img => {
+    img.addEventListener("click", () => {
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt || "Wedding gallery photograph";
+        lightboxCaption.textContent = img.closest("figure")?.querySelector("figcaption")?.textContent || "";
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lightboxClose.focus();
+    });
+});
+function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+}
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLightbox();
+});
+
+/* Keep the music button label accurate if playback is interrupted. */
+setMusicButton(!music.paused);
 
 </script>
 
